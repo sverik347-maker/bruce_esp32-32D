@@ -1,33 +1,33 @@
- name: Build Bruce CYD
+name: Build Bruce CYD
 
 on:
-  workflow_dispatch:
-  push:
-    branches: [ main ]
+workflow_dispatch:
+push:
+branches: [ main ]
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+build:
+runs-on: ubuntu-latest
+steps:
+  - name: Checkout code
+    uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+  - name: Setup Python
+    uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
 
-      - name: Install PlatformIO
-        run: pip install platformio
+  - name: Install PlatformIO
+    run: pip install platformio
 
-      - name: Build CYD-2432S028
-        run: pio run -e CYD-2432S028
+  - name: Build CYD-2432S028
+    run: pio run -e CYD-2432S028
 
-      - name: Upload firmware artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: bruce-CYD-2432S028-bin
-          path: |
-            .pio/build/CYD-2432S028/firmware.bin
-            .pio/build/CYD-2432S028/bootloader.bin
-            .pio/build/CYD-2432S028/partitions.bin
+  - name: Upload firmware artifact
+    uses: actions/upload-artifact@v4
+    with:
+      name: bruce-CYD-2432S028-bin
+      path: |
+        .pio/build/CYD-2432S028/firmware.bin
+        .pio/build/CYD-2432S028/bootloader.bin
+        .pio/build/CYD-2432S028/partitions.bin
